@@ -5,6 +5,15 @@ import datetime
 import random
 
 symboly = ['🍒', '🍋', '🍊', '🍇', '🔔', '💎', '7️⃣']
+nasobky = {
+    '🍒': 2,
+    '🍋': 3,
+    '🍊': 4,
+    '🍇': 5,
+    '🔔': 10,
+    '💎': 100,
+    '7️⃣': 1000
+}
 
 def hraci_automat():
     step = 0
@@ -18,9 +27,26 @@ def hraci_automat():
             print(f"Vyhra v {step} kole")
             break
 
+def hraci_automat2(sazka):
+    vysledek = []
+    for i in range(3):
+        vysledek.append(random.choice(symboly))
+    if len(set(vysledek)) == 1:
+        return sazka * nasobky[vysledek[0]]
+    else:
+        return 0
 
 
 if __name__ == "__main__":
+
+    budget = 100
+    for i in range(100):
+        if budget <= 0:
+            print("Prohral jsi")
+        budget -= 1
+        budget += hraci_automat2(1)
+    print(f"Tvuj zustatek po hre je {budget}")
+
     # a = {1, 2, 3, 4}
     # b = {3, 4, 5, 6}
     # jd = jaccardova_vzdalenost_mnozin(a, b)
@@ -40,7 +66,7 @@ if __name__ == "__main__":
     # n += datetime.timedelta(seconds=3600)
     # print(n.strftime("%H:%M:%S %d. %m. %Y"))
 
-    if len(sys.argv) <= 1:
-        print(f"Pouziti: {sys.argv[0]} nazev_souboru")
-        sys.exit()
-    print(f"Provadim operace se souborem {sys.argv[1]}")
+    # if len(sys.argv) <= 1:
+    #     print(f"Pouziti: {sys.argv[0]} nazev_souboru")
+    #     sys.exit()
+    # print(f"Provadim operace se souborem {sys.argv[1]}")

@@ -9,6 +9,7 @@ def convert_ammount(ammount, currency):
     rate = rates[currency]
     return ammount / rate
 
+
 if __name__ == "__main__":
 
     if len(sys.argv) < 3:
