@@ -15,13 +15,17 @@ nasobky = {
     '7️⃣': 1000
 }
 
+def vrat_symboly():
+    vysledek = []
+    for i in range(3):
+        vysledek.append(random.choice(symboly))
+    return vysledek
+
 def hraci_automat():
     step = 0
     while True:
         step += 1
-        vysledek = []
-        for i in range(3):
-            vysledek.append(random.choice(symboly))
+        vysledek = vrat_symboly()
         print(vysledek)
         if len(set(vysledek)) == 1:
             print(f"Vyhra v {step} kole")
@@ -52,9 +56,9 @@ if __name__ == "__main__":
     # jd = jaccardova_vzdalenost_mnozin(a, b)
     # print(jd)
 
-    # ts = time.time()
-    # hraci_automat()
-    # print(f"Cas behu funkce hraci_automat: {(time.time() - ts)*1000} ms")
+    ts = time.time()
+    print(vrat_symboly())
+    print(f"Cas behu funkce hraci_automat: {(time.time() - ts)*1000} ms")
 
     # d = datetime.date.today()
     # print(d)

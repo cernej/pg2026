@@ -1,0 +1,9 @@
+[project]
+name = "knihovna"
+version = "1.0.0"
+description = "Závěrečný projekt kurzu Základy programování v Pythonu"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
