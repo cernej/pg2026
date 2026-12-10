@@ -16,8 +16,42 @@ def statistika(rezim, cisla):
     Pouzij cyklus a podminky.
     """
 
-    # ZDE DOPLŇTE VÁŠ KÓD
-    pass
+    if rezim == "soucet":
+        soucet = 0
+        for c in cisla:
+            soucet += c
+        return soucet
+    elif rezim == "pocet":
+        pocet = 0
+        for c in cisla:
+            pocet += 1
+        return pocet
+    elif rezim == "max":
+        if not cisla:
+            return None
+        max = cisla[0]
+        for c in cisla[1:]:
+            if c > max:
+                max = c
+        return max
+    elif rezim == "min":
+        if not cisla:
+            return None
+        min = cisla[0]
+        for c in cisla[1:]:
+            if c < min:
+                min = c
+        return min
+    elif rezim == "prumer":
+        if not cisla:
+            return None
+        soucet = 0
+        pocet = 0
+        for c in cisla:
+            soucet += c
+            pocet += 1
+        return soucet / pocet
+    return None
 
 
 def test_statistika():

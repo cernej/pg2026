@@ -1,11 +1,25 @@
 import sys
 
 def spocitej_statistiku(text):
-    pocet_radku = 0
-    pocet_slov = 0
-    pocet_znaku = 0
+    # text = "ahoj cau"
+    # text.split(" ")
 
-    # ZDE DOPLŇTE VÁŠ KÓD
+    if not text:
+        return 0, 0, 0
+
+    # pocet_radku = 0
+    # pocet_slov = 0
+    # pocet_znaku = len(text)
+
+    # for line in text.split("\n"):
+    #     pocet_radku += 1
+    #     for word in line.split(" "):
+    #         if word:
+    #             pocet_slov += 1
+
+    pocet_radku = len(text.split("\n"))
+    pocet_slov = len(text.split(" ")) + pocet_radku - 1
+    pocet_znaku = len(text)
 
     return pocet_radku, pocet_slov, pocet_znaku
 
@@ -24,8 +38,8 @@ if __name__ == "__main__":
         vystupni_soubor = 'statistika.txt'
 
         # načtěte data ze vstupního souboru (jméno souboru je v proměnné `vstupni_soubor`)    
-        # ZDE DOPLŇTE VÁŠ KÓD
-        obsah = ""
+        with open(vstupni_soubor, "r") as f:
+            obsah = f.read()
     
         pocet_radku, pocet_slov, pocet_znaku = spocitej_statistiku(obsah)
 
@@ -34,7 +48,10 @@ if __name__ == "__main__":
         # Pocet radku: X
         # Pocet slov: Y
         # Pocet znaku: Z
-        # ZDE DOPLŇTE VÁŠ KÓD
+        with open(vystupni_soubor, "w") as f:
+            f.write(f"Pocet radku: {pocet_radku}\n")
+            f.write(f"Pocet slov: {pocet_slov}\n")
+            f.write(f"Pocet znaku: {pocet_znaku}\n")
 
         # volitelne info pro uzivatele
         print("Statistika byla ulozena do souboru", vystupni_soubor)

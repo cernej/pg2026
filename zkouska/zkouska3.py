@@ -23,8 +23,9 @@ class Zamestnanec(ABC):
 # Vytvorte tridu Programator, ktera dedi od Zamestnanec
 # Programator dostava 10% navíc proti mzdě vypočítané metodou vypocitej_mzdu ve tride Zamestnanec
 class Programator(Zamestnanec):
-    # ZDE DOPLŇTE VÁŠ KÓD
-    pass
+
+    def vypocitej_mzdu(self):
+        return super().vypocitej_mzdu() * 1.1
 
 
 # Vytvorte tridu Manazer, ktera dedi od Zamestnanec
@@ -32,8 +33,13 @@ class Programator(Zamestnanec):
 # Manazer dostava 1000 Kc navíc za každého podřízeného zaměstnance nad rámec mzdy
 # vypočítané metodou vypocitej_mzdu ve tride Zamestnanec
 class Manazer(Zamestnanec):
-    # ZDE DOPLŇTE VÁŠ KÓD
-    pass
+
+    def __init__(self, jmeno, zakladni_mzda, pocet_podrizenych):
+        super().__init__(jmeno, zakladni_mzda)
+        self.pocet_podrizenych = pocet_podrizenych
+
+    def vypocitej_mzdu(self):
+        return super().vypocitej_mzdu() + (1000 * self.pocet_podrizenych)
 
 
 if __name__ == "__main__":
